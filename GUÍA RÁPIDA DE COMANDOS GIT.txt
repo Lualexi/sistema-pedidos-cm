@@ -35,6 +35,7 @@ Crear una rama partiendo exactamente desde la versión de GitHub:
 
 4. FLUJO DIARIO DE TRABAJO (GUARDADO Y SUBIDA INDIVIDUAL)
 --------------------------------------------------------------------
+.\mvnw.cmd test-compile
 Paso 1: Preparar todos los archivos modificados (Staging):
 	git add .
 

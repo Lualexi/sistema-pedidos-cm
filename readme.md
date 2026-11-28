@@ -51,3 +51,5 @@ Acceso local: http://localhost:8080
 3. Ejecutar Pruebas Unitarias
 Ejecuta la suite de pruebas unitarias con JUnit y Mockito:
 ./mvnw clean test
+
+http://localhost:8080/pages/register-user.html

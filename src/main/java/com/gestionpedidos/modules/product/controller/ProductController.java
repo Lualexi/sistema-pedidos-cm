@@ -1,5 +1,6 @@
 package com.gestionpedidos.modules.product.controller;
 
+import com.gestionpedidos.modules.product.dto.ProductDTO;
 import com.gestionpedidos.modules.product.model.InventoryMovement;
 import com.gestionpedidos.modules.product.model.Product;
 import com.gestionpedidos.modules.product.service.ProductService;
@@ -20,14 +21,17 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<Product> createProduct(@RequestBody Product product) {
-        Product savedProduct = productService.save(product);
-        return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
+    public ResponseEntity<ProductDTO> createProduct(@RequestBody ProductDTO dto) {
+        Product savedProduct = productService.save(toEntity(dto));
+        return new ResponseEntity<>(toDTO(savedProduct), HttpStatus.CREATED);
     }
 
     @GetMapping
-    public ResponseEntity<List<Product>> getAllProducts(@RequestParam(required = false) String search) {
-        return ResponseEntity.ok(productService.findAll(search));
+    public ResponseEntity<List<ProductDTO>> getAllProducts(@RequestParam(required = false) String search) {
+        List<ProductDTO> list = productService.findAll(search).stream()
+                .map(this::toDTO)
+                .toList();
+        return ResponseEntity.ok(list);
     }
 
     @GetMapping("/movements")
@@ -36,18 +40,48 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProductById(@PathVariable Long id) {
-        return ResponseEntity.ok(productService.findById(id));
+    public ResponseEntity<ProductDTO> getProductById(@PathVariable Long id) {
+        return ResponseEntity.ok(toDTO(productService.findById(id)));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
-        return ResponseEntity.ok(productService.update(id, product));
+    public ResponseEntity<ProductDTO> updateProduct(@PathVariable Long id, @RequestBody ProductDTO dto) {
+        return ResponseEntity.ok(toDTO(productService.update(id, toEntity(dto))));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
         productService.deleteById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    private Product toEntity(ProductDTO dto) {
+        return Product.builder()
+                .id(dto.getId())
+                .name(dto.getName())
+                .description(dto.getDescription())
+                .price(dto.getPrice())
+                .stock(dto.getStock())
+                .category(dto.getCategory())
+                .currency(dto.getCurrency())
+                .minStock(dto.getMinStock())
+                .unitVolumeM3(dto.getUnitVolumeM3())
+                .unitWeightKg(dto.getUnitWeightKg())
+                .build();
+    }
+
+    private ProductDTO toDTO(Product p) {
+        return ProductDTO.builder()
+                .id(p.getId())
+                .name(p.getName())
+                .description(p.getDescription())
+                .price(p.getPrice())
+                .stock(p.getStock())
+                .category(p.getCategory())
+                .currency(p.getCurrency())
+                .minStock(p.getMinStock())
+                .unitVolumeM3(p.getUnitVolumeM3())
+                .unitWeightKg(p.getUnitWeightKg())
+                .build();
     }
 }

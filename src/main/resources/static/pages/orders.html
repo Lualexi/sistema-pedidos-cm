@@ -1,32 +1,48 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom">
+    <div>
+        <h4 class="fw-bold mb-0">Gestión de Pedidos</h4>
+        <small class="text-muted">Registro y seguimiento de órdenes de clientes</small>
+    </div>
+    <div class="input-group" style="max-width: 280px;">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" id="orderSearchInput" class="form-control" placeholder="Buscar cliente o estado...">
+    </div>
+</div>
+
 <div class="row g-4">
     <div class="col-md-5">
         <div class="card shadow-sm border-0">
             <div class="card-body">
-                <h5 class="card-title fw-bold mb-3"><i class="bi bi-cart-plus me-2 text-success"></i>Registrar Pedido</h5>
+                <h5 class="card-title fw-bold mb-3">
+                    <i class="bi bi-cart-plus me-2" style="color: #714B67;"></i>Registrar Pedido
+                </h5>
                 <form id="orderForm">
                     <div class="mb-3">
-                        <label class="form-label">Nombre del Cliente</label>
+                        <label class="form-label small fw-semibold">Nombre del Cliente</label>
                         <input type="text" id="o-customer" class="form-control" required placeholder="Ej. Juan Pérez">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Seleccionar Producto</label>
+                        <label class="form-label small fw-semibold">Seleccionar Producto</label>
                         <select id="o-product-select" class="form-select" required></select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Cantidad</label>
+                        <label class="form-label small fw-semibold">Cantidad</label>
                         <input type="number" id="o-quantity" class="form-control" value="1" min="1" required>
                     </div>
-                    <button type="submit" class="btn btn-success w-100">Crear Pedido</button>
+                    <button type="submit" class="btn btn-primary w-100">Crear Pedido</button>
                 </form>
             </div>
         </div>
     </div>
+
     <div class="col-md-7">
         <div class="card shadow-sm border-0">
             <div class="card-body">
-                <h5 class="card-title fw-bold mb-3"><i class="bi bi-receipt me-2 text-success"></i>Historial de Pedidos</h5>
+                <h5 class="card-title fw-bold mb-3">
+                    <i class="bi bi-receipt me-2" style="color: #714B67;"></i>Historial de Pedidos
+                </h5>
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle">
+                    <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
                                 <th>ID</th>
@@ -43,3 +59,16 @@
         </div>
     </div>
 </div>
+
+<script>
+    (() => {
+        const search = document.getElementById('orderSearchInput');
+        if (!search) return;
+        search.addEventListener('input', () => {
+            const q = search.value.toLowerCase().trim();
+            document.querySelectorAll('#orderTableBody tr').forEach((row) => {
+                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        });
+    })();
+</script>

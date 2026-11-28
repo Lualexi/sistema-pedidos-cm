@@ -1,36 +1,54 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom">
+    <div>
+        <h4 class="fw-bold mb-0">Inventario de Productos</h4>
+        <small class="text-muted">Catálogo y control de stock disponible</small>
+    </div>
+    <div class="input-group" style="max-width: 280px;">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" id="productSearchInput" class="form-control" placeholder="Filtrar en tabla...">
+    </div>
+</div>
+
 <div class="row g-4">
     <div class="col-md-4">
         <div class="card shadow-sm border-0">
             <div class="card-body">
-                <h5 class="card-title fw-bold mb-3"><i class="bi bi-box-seam me-2 text-primary"></i>Nuevo Producto</h5>
+                <h5 class="card-title fw-bold mb-3">
+                    <i class="bi bi-plus-circle me-2" style="color: #714B67;"></i>Nuevo Producto
+                </h5>
                 <form id="productForm">
                     <div class="mb-3">
-                        <label class="form-label">Nombre</label>
+                        <label class="form-label small fw-semibold">Nombre</label>
                         <input type="text" id="p-name" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Descripción</label>
+                        <label class="form-label small fw-semibold">Descripción</label>
                         <input type="text" id="p-desc" class="form-control" required>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Precio ($)</label>
-                        <input type="number" step="0.01" id="p-price" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Stock Initial</label>
-                        <input type="number" id="p-stock" class="form-control" required>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Precio</label>
+                            <input type="number" step="0.01" id="p-price" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Stock Inicial</label>
+                            <input type="number" id="p-stock" class="form-control" required>
+                        </div>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Guardar Producto</button>
                 </form>
             </div>
         </div>
     </div>
+
     <div class="col-md-8">
         <div class="card shadow-sm border-0">
             <div class="card-body">
-                <h5 class="card-title fw-bold mb-3"><i class="bi bi-list-ul me-2 text-primary"></i>Inventario Disponible</h5>
+                <h5 class="card-title fw-bold mb-3">
+                    <i class="bi bi-table me-2" style="color: #714B67;"></i>Inventario Disponible
+                </h5>
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle">
+                    <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">
                             <tr>
                                 <th>ID</th>
@@ -47,3 +65,16 @@
         </div>
     </div>
 </div>
+
+<script>
+    (() => {
+        const search = document.getElementById('productSearchInput');
+        if (!search) return;
+        search.addEventListener('input', () => {
+            const q = search.value.toLowerCase().trim();
+            document.querySelectorAll('#productTableBody tr').forEach((row) => {
+                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        });
+    })();
+</script>

@@ -1,26 +1,161 @@
+:root {
+  --erp-primary: #714b67;
+  --erp-primary-hover: #5c3b53;
+  --erp-bg: #f4f5f7;
+  --erp-surface: #ffffff;
+  --erp-border: #e2e6ec;
+  --erp-text: #1f2937;
+  --erp-muted: #6b7280;
+}
+
 body {
-    min-height: 100vh;
-    background-color: #f4f6f9;
+  min-height: 100vh;
+  background-color: var(--erp-bg);
+  color: var(--erp-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.erp-topbar {
+  background-color: var(--erp-primary);
+  color: #fff;
+  min-height: 52px;
+  padding: 0.45rem 1.25rem;
+}
+
+.erp-topbar .top-tab {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.erp-topbar .top-tab:hover,
+.erp-topbar .top-tab.active {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
 #sidebar {
-    width: 250px;
-    min-height: 100vh;
-    background-color: #212529;
+  width: 235px;
+  min-height: calc(100vh - 52px);
+  background-color: var(--erp-surface);
+  border-right: 1px solid var(--erp-border);
 }
 
 #sidebar .nav-link {
-    color: #adb5bd;
-    border-radius: 8px;
-    margin-bottom: 4px;
+  color: #4b5563;
+  border-radius: 7px;
+  margin-bottom: 4px;
+  font-size: 0.92rem;
+  padding: 0.55rem 0.75rem;
 }
 
-#sidebar .nav-link:hover, #sidebar .nav-link.active {
-    color: #fff;
-    background-color: #0d6efd;
+#sidebar .nav-link:hover {
+  background-color: #f3f4f6;
+  color: var(--erp-text);
+}
+
+#sidebar .nav-link.active {
+  background-color: #f4ebf1;
+  color: var(--erp-primary);
+  font-weight: 600;
 }
 
 .main-content {
-    flex: 1;
-    padding: 30px;
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 100%;
+}
+
+.card {
+  background-color: var(--erp-surface);
+  border: 1px solid var(--erp-border) !important;
+  border-radius: 10px;
+}
+
+.kpi-card {
+  background-color: var(--erp-surface);
+  border: 1px solid var(--erp-border);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--erp-muted);
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--erp-text);
+  margin-top: 0.15rem;
+}
+
+.btn-primary {
+  background-color: var(--erp-primary);
+  border-color: var(--erp-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--erp-primary-hover);
+  border-color: var(--erp-primary-hover);
+}
+
+.table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--erp-muted);
+  font-weight: 600;
+  border-bottom-width: 1px;
+}
+.card {
+  background-color: var(--erp-surface);
+  border: 1px solid var(--erp-border) !important;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.card-title {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.form-control,
+.form-select {
+  border-color: #d5dce4;
+  border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--erp-primary);
+  box-shadow: 0 0 0 0.2rem rgba(113, 75, 103, 0.16);
+}
+
+.table {
+  font-variant-numeric: tabular-nums;
+}
+
+.table tbody td {
+  padding-top: 0.68rem;
+  padding-bottom: 0.68rem;
+  border-color: #edf0f4;
+}
+
+.table tbody tr:hover {
+  background-color: #faf7f9;
+}
+
+.badge {
+  font-weight: 600;
+  padding: 0.35em 0.6em;
+  border-radius: 6px;
 }

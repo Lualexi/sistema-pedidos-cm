@@ -1,5 +1,8 @@
 import { initProductModule } from './modules/product/product.js';
 import { initOrderModule } from './modules/order/order.js';
+import { initPurchaseModule } from './modules/purchase/purchase.js';
+import { initWarehouseModule } from './modules/warehouse/warehouse.js';
+import { initSettingsModule } from './modules/settings/settings.js';
 
 if (!localStorage.getItem('token')) {
     window.location.href = '/pages/login.html';
@@ -45,6 +48,23 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         updateActiveNav(e.currentTarget);
         navigateTo('orders', initOrderModule);
+    });
+    document.getElementById('nav-purchases')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        updateActiveNav(e.currentTarget);
+        navigateTo('purchases', initPurchaseModule);
+    });
+
+    document.getElementById('nav-warehouses')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        updateActiveNav(e.currentTarget);
+        navigateTo('warehouses', initWarehouseModule);
+    });
+
+    document.getElementById('nav-settings')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        updateActiveNav(e.currentTarget);
+        navigateTo('settings', initSettingsModule);
     });
 });
 

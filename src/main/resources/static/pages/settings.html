@@ -1,0 +1,50 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+  <div>
+    <h4 class="fw-bold mb-0">Usuarios y Configuración</h4>
+    <small class="text-muted">Administración de usuarios, permisos por módulo y parámetros</small>
+  </div>
+  <a href="/pages/register-user.html" class="btn btn-primary btn-sm">
+    <i class="bi bi-person-plus me-1"></i>Registrar Nuevo Usuario
+  </a>
+</div>
+
+<div id="setFeedback"></div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0">Usuarios del Sistema</h6>
+          <button type="button" id="btnToggleInactive" class="btn btn-outline-secondary btn-sm">
+            Filtrar inactivos (>1 mes)
+          </button>
+        </div>
+        <div id="userListContainer" class="vstack gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3">Parámetros del Sistema</h6>
+        <form id="settingForm" class="row g-2 mb-3">
+          <div class="col-md-4">
+            <input type="text" id="setModule" class="form-control form-control-sm" required placeholder="Módulo (Ej. PEDIDOS)">
+          </div>
+          <div class="col-md-4">
+            <input type="text" id="setKey" class="form-control form-control-sm" required placeholder="Clave (Ej. MONEDA)">
+          </div>
+          <div class="col-md-4">
+            <div class="input-group input-group-sm">
+              <input type="text" id="setValue" class="form-control" required placeholder="Valor (Ej. PEN)">
+              <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+          </div>
+        </form>
+        <ul id="settingListContainer" class="list-group list-group-flush small"></ul>
+      </div>
+    </div>
+  </div>
+</div>

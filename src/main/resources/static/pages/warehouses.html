@@ -1,0 +1,112 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+  <div>
+    <h4 class="fw-bold mb-0">Almacenes, Flota y Tarifas</h4>
+    <small class="text-muted">Control de vehículos disponibles y tarifas por ruta</small>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-sm-4">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Vehículos</div>
+      <div class="kpi-value" id="kpiVehTotal">0</div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="kpi-card">
+      <div class="kpi-label">Vehículos Disponibles</div>
+      <div class="kpi-value" id="kpiVehAvail">0</div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="kpi-card">
+      <div class="kpi-label">Rutas Configuradas</div>
+      <div class="kpi-value" id="kpiTariffCount">0</div>
+    </div>
+  </div>
+</div>
+
+<div id="whFeedback"></div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3">Flota de Vehículos</h6>
+        <form id="vehicleForm" class="row g-2 mb-3">
+          <div class="col-md-3">
+            <input type="text" id="vehPlate" class="form-control form-control-sm" required placeholder="Placa *">
+          </div>
+          <div class="col-md-3">
+            <input type="text" id="vehName" class="form-control form-control-sm" required placeholder="Modelo/Nombre *">
+          </div>
+          <div class="col-md-2">
+            <input type="number" step="0.01" id="vehWeight" class="form-control form-control-sm" required placeholder="Peso kg *">
+          </div>
+          <div class="col-md-2">
+            <input type="number" step="0.001" id="vehVolume" class="form-control form-control-sm" required placeholder="Vol m3 *">
+          </div>
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-primary btn-sm w-100">Agregar</button>
+          </div>
+        </form>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Placa</th>
+                <th>Vehículo</th>
+                <th>Capacidad</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="vehicleTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3">Tarifas de Ruta</h6>
+        <form id="tariffForm" class="vstack gap-2 mb-3">
+          <div class="row g-2">
+            <div class="col-6">
+              <input type="text" id="tarOrigin" class="form-control form-control-sm" required placeholder="Origen *">
+            </div>
+            <div class="col-6">
+              <input type="text" id="tarDest" class="form-control form-control-sm" required placeholder="Destino *">
+            </div>
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <input type="number" step="0.01" id="tarCost" class="form-control form-control-sm" required placeholder="Costo ida/vuelta *">
+            </div>
+            <div class="col-6">
+              <input type="number" step="0.1" id="tarHours" class="form-control form-control-sm" placeholder="Horas (def. 2.0)">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-outline-primary btn-sm">Registrar Tarifa</button>
+        </form>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 small">
+            <thead class="table-light">
+              <tr>
+                <th>Trayecto</th>
+                <th>Costo</th>
+                <th>Horas</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tariffTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

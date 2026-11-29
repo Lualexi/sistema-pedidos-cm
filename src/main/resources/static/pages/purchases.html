@@ -1,0 +1,117 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+  <div>
+    <h4 class="fw-bold mb-0">Compras y Proveedores</h4>
+    <small class="text-muted">Órdenes de compra, recepción de mercancía y proveedores</small>
+  </div>
+  <div class="d-flex gap-2">
+    <input type="text" id="poSearch" class="form-control form-control-sm" style="width: 220px;" placeholder="Buscar orden o proveedor...">
+    <button type="button" id="btnTogglePoForm" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg me-1"></i>Nueva Orden
+    </button>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-sm-4">
+    <div class="kpi-card">
+      <div class="kpi-label">Órdenes de Compra</div>
+      <div class="kpi-value" id="kpiPoCount">0</div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="kpi-card">
+      <div class="kpi-label">Pendientes de Recepción</div>
+      <div class="kpi-value" id="kpiPoPending">0</div>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="kpi-card">
+      <div class="kpi-label">Proveedores Activos</div>
+      <div class="kpi-value" id="kpiSupplierCount">0</div>
+    </div>
+  </div>
+</div>
+
+<div id="poFeedback"></div>
+
+<div id="poFormCard" class="card shadow-sm mb-3 d-none">
+  <div class="card-body">
+    <h6 class="fw-bold mb-3">Registrar Orden de Compra</h6>
+    <form id="poForm" class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold">Código Referencia *</label>
+        <input type="text" id="poRefCode" class="form-control form-control-sm" required placeholder="OC-2026-001">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">Proveedor *</label>
+        <select id="poSupplierSelect" class="form-select form-select-sm" required></select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold">Producto *</label>
+        <select id="poProductSelect" class="form-select form-select-sm" required></select>
+      </div>
+      <div class="col-md-1">
+        <label class="form-label small fw-semibold">Cant.</label>
+        <input type="number" id="poQty" class="form-control form-control-sm" min="1" value="1" required>
+      </div>
+      <div class="col-md-1">
+        <label class="form-label small fw-semibold">Precio</label>
+        <input type="number" step="0.01" id="poPrice" class="form-control form-control-sm" min="0.01" value="10.00" required>
+      </div>
+      <div class="col-12 d-flex justify-content-end gap-2">
+        <button type="button" id="btnCancelPo" class="btn btn-outline-secondary btn-sm">Cancelar</button>
+        <button type="submit" class="btn btn-primary btn-sm">Guardar Orden</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3">Órdenes de Compra</h6>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Código</th>
+                <th>Proveedor</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th class="text-end">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="poTableBody"></tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3 small text-muted">
+          <span id="poPageInfo">Página 1</span>
+          <div class="btn-group btn-group-sm">
+            <button type="button" id="poPrevPage" class="btn btn-outline-secondary">Anterior</button>
+            <button type="button" id="poNextPage" class="btn btn-outline-secondary">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3">Nuevo Proveedor</h6>
+        <form id="supplierForm" class="vstack gap-2 mb-3">
+          <input type="text" id="supName" class="form-control form-control-sm" required placeholder="Razón social / Nombre *">
+          <input type="text" id="supContact" class="form-control form-control-sm" placeholder="Contacto">
+          <input type="text" id="supPhone" class="form-control form-control-sm" placeholder="Teléfono">
+          <input type="email" id="supEmail" class="form-control form-control-sm" placeholder="Correo">
+          <button type="submit" class="btn btn-outline-primary btn-sm">Agregar Proveedor</button>
+        </form>
+        <div class="border-top pt-2">
+          <small class="text-muted fw-semibold d-block mb-2">Proveedores registrados</small>
+          <ul id="supplierList" class="list-group list-group-flush small"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

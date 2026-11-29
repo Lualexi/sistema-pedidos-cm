@@ -8,6 +8,8 @@ import com.gestionpedidos.modules.product.model.InventoryMovement;
 import com.gestionpedidos.modules.product.model.Product;
 import com.gestionpedidos.modules.product.repository.InventoryMovementRepository;
 import com.gestionpedidos.modules.product.repository.ProductRepository;
+import com.gestionpedidos.shared.exception.BusinessRuleException;
+import com.gestionpedidos.shared.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,7 +38,7 @@ public class OrderServiceImpl implements OrderService {
     @Transactional
     public Order createOrder(Order order) {
         if (order.getItems() == null || order.getItems().isEmpty()) {
-            throw new RuntimeException("El pedido debe contener al menos un producto.");
+            throw new BusinessRuleException("El pedido debe contener al menos un producto.");
         }
 
         String orderType = (order.getOrderType() == null || order.getOrderType().isBlank())
@@ -58,15 +60,15 @@ public class OrderServiceImpl implements OrderService {
 
         for (OrderItem item : order.getItems()) {
             if (item.getProduct() == null || item.getProduct().getId() == null) {
-                throw new RuntimeException("Cada ítem debe tener un producto válido.");
+                throw new BusinessRuleException("Cada ítem debe tener un producto válido.");
             }
 
             Product product = productRepository.findById(item.getProduct().getId())
-                    .orElseThrow(() -> new RuntimeException("Producto no encontrado con ID: " + item.getProduct().getId()));
+                    .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con ID: " + item.getProduct().getId()));
 
             if (deductStock) {
                 if (product.getStock() < item.getQuantity()) {
-                    throw new RuntimeException("Stock insuficiente para el producto: " + product.getName() + " (Stock actual: " + product.getStock() + ")");
+                    throw new BusinessRuleException("Stock insuficiente para el producto: " + product.getName() + " (Stock actual: " + product.getStock() + ")");
                 }
                 int newStock = product.getStock() - item.getQuantity();
                 product.setStock(newStock);
@@ -104,7 +106,7 @@ public class OrderServiceImpl implements OrderService {
     @Transactional(readOnly = true)
     public Order findById(Long id) {
         return orderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Pedido no encontrado con ID: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Pedido no encontrado con ID: " + id));
     }
 
     @Override

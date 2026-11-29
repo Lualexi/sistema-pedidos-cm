@@ -7,6 +7,8 @@ import com.gestionpedidos.modules.user.repository.SystemSettingRepository;
 import com.gestionpedidos.modules.user.repository.UserModulePermissionRepository;
 import com.gestionpedidos.modules.user.repository.UserRepository;
 import com.gestionpedidos.modules.user.service.SettingsService;
+import com.gestionpedidos.shared.exception.BusinessRuleException;
+import com.gestionpedidos.shared.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -45,7 +47,7 @@ public class SettingsServiceImpl implements SettingsService {
         if (setting.getModuleKey() == null || setting.getModuleKey().isBlank()
                 || setting.getSettingKey() == null || setting.getSettingKey().isBlank()
                 || setting.getSettingValue() == null || setting.getSettingValue().isBlank()) {
-            throw new RuntimeException("moduleKey, settingKey y settingValue son obligatorios.");
+            throw new BusinessRuleException("moduleKey, settingKey y settingValue son obligatorios.");
         }
         setting.setModuleKey(setting.getModuleKey().trim().toUpperCase());
         setting.setSettingKey(setting.getSettingKey().trim().toUpperCase());
@@ -57,7 +59,7 @@ public class SettingsServiceImpl implements SettingsService {
     @Transactional
     public void deleteSetting(Long id) {
         if (!settingRepository.existsById(id)) {
-            throw new RuntimeException("Configuración no encontrada con ID: " + id);
+            throw new ResourceNotFoundException("Configuración no encontrada con ID: " + id);
         }
         settingRepository.deleteById(id);
     }
@@ -87,7 +89,7 @@ public class SettingsServiceImpl implements SettingsService {
     @Transactional
     public UserModulePermission saveUserPermission(Long userId, UserModulePermission permission) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado con ID: " + userId));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado con ID: " + userId));
 
         String module = permission.getModuleKey().trim().toUpperCase();
         UserModulePermission target = permissionRepository.findByUserIdAndModuleKey(userId, module)

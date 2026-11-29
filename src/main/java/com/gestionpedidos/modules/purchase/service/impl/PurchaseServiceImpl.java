@@ -10,8 +10,9 @@ import com.gestionpedidos.modules.purchase.model.Supplier;
 import com.gestionpedidos.modules.purchase.repository.PurchaseOrderRepository;
 import com.gestionpedidos.modules.purchase.repository.SupplierRepository;
 import com.gestionpedidos.modules.purchase.service.PurchaseService;
-import com.gestionpedidos.modules.user.model.User;
 import com.gestionpedidos.modules.user.repository.UserRepository;
+import com.gestionpedidos.shared.exception.BusinessRuleException;
+import com.gestionpedidos.shared.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -52,7 +53,7 @@ public class PurchaseServiceImpl implements PurchaseService {
     @Transactional
     public Supplier saveSupplier(Supplier supplier) {
         if (supplier.getName() == null || supplier.getName().isBlank()) {
-            throw new RuntimeException("El nombre del proveedor es obligatorio.");
+            throw new BusinessRuleException("El nombre del proveedor es obligatorio.");
         }
         return supplierRepository.save(supplier);
     }
@@ -61,7 +62,7 @@ public class PurchaseServiceImpl implements PurchaseService {
     @Transactional
     public void deleteSupplier(Long id) {
         if (!supplierRepository.existsById(id)) {
-            throw new RuntimeException("Proveedor no encontrado con ID: " + id);
+            throw new ResourceNotFoundException("Proveedor no encontrado con ID: " + id);
         }
         supplierRepository.deleteById(id);
     }
@@ -76,10 +77,10 @@ public class PurchaseServiceImpl implements PurchaseService {
     @Transactional
     public PurchaseOrder createPurchaseOrder(PurchaseOrder purchaseOrder, String creatorUsername) {
         if (purchaseOrder.getSupplier() == null || purchaseOrder.getSupplier().getId() == null) {
-            throw new RuntimeException("Debe seleccionar un proveedor válido.");
+            throw new BusinessRuleException("Debe seleccionar un proveedor válido.");
         }
         Supplier supplier = supplierRepository.findById(purchaseOrder.getSupplier().getId())
-                .orElseThrow(() -> new RuntimeException("Proveedor no encontrado con ID: " + purchaseOrder.getSupplier().getId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Proveedor no encontrado con ID: " + purchaseOrder.getSupplier().getId()));
 
         purchaseOrder.setSupplier(supplier);
         purchaseOrder.setCreatedAt(LocalDateTime.now());
@@ -101,12 +102,12 @@ public class PurchaseServiceImpl implements PurchaseService {
         if (purchaseOrder.getItems() != null && !purchaseOrder.getItems().isEmpty()) {
             for (PurchaseOrderItem item : purchaseOrder.getItems()) {
                 if (item.getProduct() == null || item.getProduct().getId() == null) {
-                    throw new RuntimeException("Cada ítem de compra debe referenciar un producto.");
+                    throw new BusinessRuleException("Cada ítem de compra debe referenciar un producto.");
                 }
                 Product product = productRepository.findById(item.getProduct().getId())
-                        .orElseThrow(() -> new RuntimeException("Producto no encontrado con ID: " + item.getProduct().getId()));
+                        .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con ID: " + item.getProduct().getId()));
                 if (item.getQuantity() == null || item.getQuantity() <= 0) {
-                    throw new RuntimeException("La cantidad debe ser mayor a 0.");
+                    throw new BusinessRuleException("La cantidad debe ser mayor a 0.");
                 }
                 BigDecimal unitPrice = item.getUnitPrice() != null ? item.getUnitPrice() : product.getPrice();
                 item.setProduct(product);
@@ -126,10 +127,10 @@ public class PurchaseServiceImpl implements PurchaseService {
     @Transactional
     public PurchaseOrder receivePurchaseOrder(Long id) {
         PurchaseOrder po = purchaseOrderRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Orden de compra no encontrada con ID: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Orden de compra no encontrada con ID: " + id));
 
         if ("RECIBIDO".equalsIgnoreCase(po.getStatus())) {
-            throw new RuntimeException("Esta orden ya fue recibida en almacén.");
+            throw new BusinessRuleException("Esta orden ya fue recibida en almacén.");
         }
 
         for (PurchaseOrderItem item : po.getItems()) {
